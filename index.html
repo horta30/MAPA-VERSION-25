@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Mapa interactivo de senderos MTB en la región de Arauco, Chile. Descubre rutas de XC y DH con información detallada." />
+  <meta name="keywords" content="MTB, mountain bike, Arauco, Chile, senderos, trails, XC, DH, ciclismo" />
+  <title>Mapa MTB Arauco V24 | Senderos de Mountain Bike</title>
+
+  <!-- MapLibre GL JS -->
+  <link href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+
+  <!-- JSZip para leer archivos KMZ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Preload fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+  <div id="app">
+    <!-- Mapa -->
+    <div id="map" role="application" aria-label="Mapa interactivo de senderos MTB"></div>
+
+    <!-- Panel Lateral -->
+    <aside id="panel" class="panel" role="complementary" aria-label="Panel de información de rutas">
+      <button 
+        id="panel-toggle" 
+        class="panel-toggle" 
+        aria-label="Minimizar o expandir panel"
+        aria-expanded="true"
+      >
+        Rutas MTB
+      </button>
+
+      <div class="panel-inner">
+        <!-- Header -->
+        <header class="panel-header">
+          <h1>Mapa MTB Arauco</h1>
+          <p id="ruta-count" class="panel-subtitle" role="status" aria-live="polite">
+            Cargando rutas...
+          </p>
+        </header>
+
+        <!-- Leyenda -->
+        <section class="panel-legend" aria-label="Leyenda del mapa">
+          <h2>REFERENCIA</h2>
+          <div class="legend-items">
+            <div class="legend-item">
+              <span class="legend-line legend-xc" aria-hidden="true"></span>
+              <span>XC - Cross Country / Maratón</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-line legend-dh" aria-hidden="true"></span>
+              <span>DH - Downhill / Descenso</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" aria-hidden="true"></span>
+              <span>Punto de referencia</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lista de Rutas -->
+        <section 
+          id="rutas-list" 
+          class="rutas-list" 
+          role="list" 
+          aria-label="Lista de rutas disponibles"
+        >
+          <!-- Las tarjetas se generan dinámicamente con JS -->
+        </section>
+      </div>
+    </aside>
+
+    <!-- Botón Flotante de Enfoque -->
+    <button 
+      id="focus-toggle" 
+      class="focus-toggle hidden" 
+      aria-label="Alternar vista de ruta enfocada"
+    >
+      <span aria-hidden="true">🔍</span>
+      Ver solo esta ruta
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data/trails.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
